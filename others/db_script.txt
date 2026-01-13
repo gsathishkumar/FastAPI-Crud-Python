@@ -1,0 +1,16 @@
+CREATE USER SATHISH WITH ENCRYPTED PASSWORD 'secret_password';
+CREATE DATABASE vector_db OWNER sathish;
+GRANT ALL PRIVILEGES ON DATABASE vector_db TO sathish;
+
+CREATE TABLE IF NOT EXISTS users (
+    user_id SERIAL PRIMARY KEY,
+    name VARCHAR(50) UNIQUE NOT NULL,
+    email VARCHAR(255) UNIQUE NOT NULL
+);
+
+# \l --> List of Databases
+# \d --> List Relations.
+# \dn --> List of schemas
+# \dt --> List Table
+# \c --> Current DB
+# \c <DB_NAME> --> Switch to New Database
